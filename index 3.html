@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f3ff">
+<title>EMO — Сезімдер тілі</title>
+<style>
+:root{--ink:#202342;--muted:#70738f;--bg:#f7f6ff;--card:#fff;--purple:#7257e8;--pink:#ff8eae;--mint:#b9f0dc;--line:#eceaf6;--shadow:0 12px 35px rgba(66,52,130,.09)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+button,input{font:inherit}button{cursor:pointer}
+header{padding:26px 18px 32px;background:radial-gradient(circle at 85% 10%,#ffc5d6 0 9%,transparent 10%),linear-gradient(125deg,#6e59e8,#9b78ed 65%,#f39cbd);color:#fff;overflow:hidden}
+.wrap{max-width:1050px;margin:auto}.top{display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font-weight:900;letter-spacing:.4px;font-size:18px}.parent-toggle{border:1px solid #ffffff75;background:#ffffff20;color:#fff;padding:10px 14px;border-radius:14px;font-weight:700}
+.hero{padding:30px 0 4px;max-width:680px}.hero h1{font-size:clamp(34px,7vw,58px);line-height:1.04;margin:0 0 13px;letter-spacing:-1.8px}.hero p{font-size:17px;line-height:1.6;margin:0;max-width:580px;color:#f7f3ff}
+main{padding:22px 16px 55px}.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:var(--shadow);margin-bottom:18px}
+h2{font-size:22px;margin:0 0 14px;letter-spacing:-.4px}.sub{color:var(--muted);font-size:14px;line-height:1.5;margin:-7px 0 15px}
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.field label{display:block;font-size:13px;font-weight:800;color:#777994;margin:0 0 7px}.field input{width:100%;border:1.5px solid var(--line);border-radius:14px;padding:13px;background:#fbfaff;color:var(--ink);outline:none}.field input:focus{border-color:var(--purple)}
+.avatars{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.avatar{width:52px;height:52px;border:2px solid var(--line);border-radius:17px;background:#faf9ff;font-size:28px}.avatar.active{border-color:var(--purple);background:#eeeaff;box-shadow:0 0 0 3px #7257e822}
+.welcome{display:flex;align-items:center;gap:13px;background:#f5f1ff;border-radius:17px;padding:13px;margin-top:15px}.welcome .face{font-size:34px}.welcome strong{display:block}.welcome small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.tile{border:2px solid var(--line);border-radius:19px;background:#fff;padding:15px 10px;min-height:118px;text-align:center;color:var(--ink);font-weight:800;transition:.15s}.tile:hover,.tile:focus-visible{border-color:var(--purple);transform:translateY(-2px);outline:none}.tile .emoji{display:block;font-size:39px;margin-bottom:8px}.tile small{display:block;font-weight:500;color:var(--muted);margin-top:4px}
+.panel{background:linear-gradient(135deg,#f1edff,#fff3f7);border:1px solid #e9e1ff;border-radius:22px;padding:19px;margin-bottom:18px}.chosen{font-size:20px;font-weight:800;line-height:1.5;min-height:30px;margin:9px 0 15px;overflow-wrap:anywhere}.actions{display:flex;flex-wrap:wrap;gap:8px}.action{border:0;background:var(--purple);color:white;padding:12px 17px;border-radius:14px;font-weight:800}.action.light{background:#fff;color:#6049cb;border:1px solid #e4dcff}.action:focus-visible,.parent-toggle:focus-visible{outline:3px solid #ffc1d3;outline-offset:2px}
+.friend{display:flex;align-items:center;gap:15px;background:#effbf6;border-radius:18px;padding:16px}.friend .emoji{font-size:39px}.friend p{margin:4px 0 0;color:#687c75;font-size:14px;line-height:1.45}
+#parentArea{display:none}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}.stat{background:#f7f5ff;border-radius:16px;padding:13px}.stat b{font-size:24px;display:block}.stat span{font-size:12px;color:var(--muted)}
+.log{list-style:none;margin:0;padding:0}.log li{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;font-size:14px}.log li:last-child{border:0}.log time{color:var(--muted);white-space:nowrap;font-size:12px}.empty{color:var(--muted);font-size:14px;padding:8px 0}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:8px 18px 28px;line-height:1.6}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.profile-grid{grid-template-columns:1fr 1fr 1fr}.card{padding:24px}.hero{padding-top:38px}}
+@media(max-width:430px){.profile-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr 1fr}.stat{padding:10px}.stat b{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.lang-toggle{cursor:pointer;font-weight:900}.lang-toggle:focus-visible{outline:3px solid #ffc1d3;outline-offset:2px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top"><div class="brand">💜 EMO</div><div style="display:flex;gap:8px;align-items:center"><button class="parent-toggle lang-toggle" type="button" aria-label="Change language">ҚАЗ / РУС</button><a class="parent-toggle" href="parent.html" style="text-decoration:none">👨‍👩‍👧 Ата-ана бөлімі</a></div></div>
+ <div class="hero"><h1>Сезіміңді<br>еркін білдір!</h1><p>Суреттерді таңдап, не сезіп тұрғаныңды және саған не керегін айт. Біз сені тыңдаймыз 💗</p></div>
+</div></header>
+<main class="wrap">
+<section class="card">
+ <h2>🌟 Мен туралы</h2>
+ <p class="sub">Өзіңе ұнайтын бейнені таңдап, атыңды жаз.</p>
+ <div class="profile-grid">
+  <div class="field"><label for="childName">Атың</label><input id="childName" placeholder="Мысалы, Аружан" maxlength="30"></div>
+  <div class="field"><label for="nickname">Лақап атың</label><input id="nickname" placeholder="Мысалы, Күншуақ" maxlength="30"></div>
+  <div class="field"><label for="childAge">Жасың (міндетті емес)</label><input id="childAge" type="number" min="1" max="18" placeholder="Жасың"></div>
+ </div>
+ <div class="avatars" aria-label="Аватар таңда"><button class="avatar active" data-avatar="🦊" aria-label="Түлкі">🦊</button><button class="avatar" data-avatar="🐼" aria-label="Панда">🐼</button><button class="avatar" data-avatar="🐱" aria-label="Мысық">🐱</button><button class="avatar" data-avatar="🐰" aria-label="Қоян">🐰</button><button class="avatar" data-avatar="🦄" aria-label="Бірмүйіз">🦄</button><button class="avatar" data-avatar="🐻" aria-label="Аю">🐻</button><button class="avatar" data-avatar="🐸" aria-label="Бақа">🐸</button></div>
+ <div class="welcome"><span class="face" id="welcomeAvatar">🦊</span><div><strong id="welcomeText">Сәлем, досым!</strong><small>Бұл — сенің жеке парақшаң</small></div></div>
+</section>
+<section class="card">
+ <h2>💭 Мен не сезіп тұрмын?</h2><p class="sub">Қазір көңіл күйіңе сәйкес суретті таңда.</p>
+ <div class="grid" id="feelings">
+  <button class="tile" data-word="Мен қуаныштымын" data-label="Қуаныштымын"><span class="emoji">😊</span>Қуаныштымын</button>
+  <button class="tile" data-word="Мен мұңайып тұрмын" data-label="Мұңайдым"><span class="emoji">😢</span>Мұңайдым</button>
+  <button class="tile" data-word="Мен ашулымын" data-label="Ашулымын"><span class="emoji">😠</span>Ашулымын</button>
+  <button class="tile" data-word="Мен қорқып тұрмын" data-label="Қорқып тұрмын"><span class="emoji">😟</span>Қорқып тұрмын</button>
+  <button class="tile" data-word="Мен шаршадым" data-label="Шаршадым"><span class="emoji">😴</span>Шаршадым</button>
+  <button class="tile" data-word="Менің көңіл күйім жақсы" data-label="Жақсымын"><span class="emoji">🥰</span>Жақсымын</button>
+  <button class="tile" data-word="Маған жайсыз болып тұр" data-label="Жайсыз"><span class="emoji">😣</span>Жайсыз</button>
+  <button class="tile" data-word="Мен түсінбедім" data-label="Түсінбедім"><span class="emoji">🤔</span>Түсінбедім</button>
+ </div>
+</section>
+<section class="card">
+ <h2>🧸 Маған не керек?</h2><p class="sub">Қажет нәрсеңді таңда. Бірнеше суретті қатар таңдауға болады.</p>
+ <div class="grid" id="needs">
+  <button class="tile" data-word="Маған су керек" data-label="Су керек"><span class="emoji">💧</span>Су керек</button>
+  <button class="tile" data-word="Маған тамақ керек" data-label="Тамақ керек"><span class="emoji">🍎</span>Тамақ керек</button>
+  <button class="tile" data-word="Маған демалу керек" data-label="Демалғым келеді"><span class="emoji">🛋️</span>Демалғым келеді</button>
+  <button class="tile" data-word="Маған көмек керек" data-label="Көмек керек"><span class="emoji">🆘</span>Көмек керек</button>
+  <button class="tile" data-word="Дәретханаға барғым келеді" data-label="Дәретхана"><span class="emoji">🚻</span>Дәретхана</button>
+  <button class="tile" data-word="Мен ойнағым келеді" data-label="Ойнағым келеді"><span class="emoji">🧸</span>Ойнағым келеді</button>
+  <button class="tile" data-word="Мен анамды көргім келеді" data-label="Анамды қалаймын"><span class="emoji">👩‍👧</span>Анамды қалаймын</button>
+  <button class="tile" data-word="Маған тыныштық керек" data-label="Тыныштық керек"><span class="emoji">🤫</span>Тыныштық керек</button>
+ </div>
+</section>
+<section class="panel" aria-live="polite">
+ <strong>💌 Менің хабарламам:</strong><div class="chosen" id="chosen">Әзірге ештеңе таңдалмады.</div>
+ <div class="actions"><button class="action" id="speak">🔊 Дыбыстау</button><button class="action light" id="clear">Тазалау</button></div>
+</section>
+<section class="card">
+ <h2>🎲 Бірге ойнайық!</h2>
+ <p class="sub">Күнделікті жағдайларды байқап көр. Қай сөзді айтқың келетінін таңда.</p>
+ <div class="grid" id="socialGames">
+  <button class="tile phrase" data-phrase="Сәлем! Менің атым ..."><span class="emoji">👋</span>Жаңа доспен танысу<small>«Сәлем!» деп баста</small></button>
+  <button class="tile phrase" data-phrase="Бірге ойнаймыз ба?"><span class="emoji">🧩</span>Ойынға шақыру<small>Бірге ойнауды ұсын</small></button>
+  <button class="tile phrase" data-phrase="Маған көмектесесің бе?"><span class="emoji">🫶</span>Көмек сұрау<small>Қиналғанда айт</small></button>
+  <button class="tile phrase" data-phrase="Рақмет! Сен жақсы доссың!"><span class="emoji">💖</span>Алғыс айту<small>Досыңа рақмет айт</small></button>
+ </div>
+ <div class="friend" style="margin-top:14px"><span class="emoji">🌟</span><div><strong>Кішкентай тапсырма</strong><p>Бір жағдайды таңда да, сөзді дыбыстап көр. Досыңмен сөйлесудің әр қадамы — үлкен жетістік!</p></div></div>
+</section>
+</main>
+<footer>EMO • Әр баланың өз ойын жеткізуге мүмкіндігі бар 💜<br>Демо-жоба. Кәсіби көмек пен ата-ананың қолдауын алмастырмайды.</footer>
+<script>
+const selected=[]; const historyItems=[]; let avatar='🦊';
+const output=document.getElementById('chosen');
+const nameInput=document.getElementById('childName'), nickInput=document.getElementById('nickname'), ageInput=document.getElementById('childAge');
+function updateWelcome(){const name=nameInput.value.trim()||nickInput.value.trim();document.getElementById('welcomeText').textContent=name?`Сәлем, ${name}!`:'Сәлем, досым!';document.getElementById('welcomeAvatar').textContent=avatar;saveProfile();}
+function saveProfile(){try{localStorage.setItem('emoProfile',JSON.stringify({name:nameInput.value,nick:nickInput.value,age:ageInput.value,avatar}));}catch(e){}}
+try{const p=JSON.parse(localStorage.getItem('emoProfile')||'null');if(p){nameInput.value=p.name||'';nickInput.value=p.nick||'';ageInput.value=p.age||'';avatar=p.avatar||'🦊';document.querySelectorAll('.avatar').forEach(b=>b.classList.toggle('active',b.dataset.avatar===avatar));}}catch(e){}
+[nameInput,nickInput,ageInput].forEach(el=>el.addEventListener('input',updateWelcome));updateWelcome();
+document.querySelectorAll('.avatar').forEach(btn=>btn.addEventListener('click',()=>{avatar=btn.dataset.avatar;document.querySelectorAll('.avatar').forEach(b=>b.classList.toggle('active',b===btn));updateWelcome();}));
+function record(type,label){const item={id:Date.now()+'-'+Math.random().toString(16).slice(2),type,label,time:new Date().toLocaleString('kk-KZ',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})};historyItems.unshift(item);try{const old=JSON.parse(localStorage.getItem('emoHistory')||'[]');old.unshift(item);localStorage.setItem('emoHistory',JSON.stringify(old.slice(0,100)));localStorage.setItem('emoLatestEvent',JSON.stringify(item));}catch(e){}}
+document.querySelectorAll('.tile').forEach(btn=>btn.addEventListener('click',()=>{selected.push(btn.dataset.word);output.textContent=selected.join('. ')+'.';record(btn.closest('#feelings')?'Көңіл күйі':'Қажеттілік',btn.dataset.label);}));
+document.querySelectorAll('.phrase').forEach(btn=>btn.addEventListener('click',()=>{selected.push(btn.dataset.phrase);output.textContent=selected.join('. ')+'.';record('Достық сөзі',btn.dataset.phrase);}));
+document.getElementById('clear').addEventListener('click',()=>{selected.length=0;output.textContent='Әзірге ештеңе таңдалмады.';});
+document.getElementById('speak').addEventListener('click',()=>{if(!selected.length){output.textContent='Алдымен суретті таңда.';return;}if(!('speechSynthesis'in window)){output.textContent='Бұл браузерде дыбыстау қолжетімсіз.';return;}const u=new SpeechSynthesisUtterance(selected.join('. '));u.lang=(window.emoLang==='ru'?'ru-RU':'kk-KZ');speechSynthesis.cancel();speechSynthesis.speak(u);});
+</script>
+
+<script>
+(()=>{
+const dict={
+'Сезіміңді':'Выражай свои', 'еркін білдір!':'чувства свободно!',
+'Суреттерді таңдап, не сезіп тұрғаныңды және саған не керегін айт. Біз сені тыңдаймыз 💗':'Выбирай картинки и показывай, что чувствуешь и что тебе нужно. Мы тебя слушаем 💗',
+'Ата-ана бөлімі':'Раздел для родителей','Мен туралы':'Обо мне','Өзіңе ұнайтын бейнені таңдап, атыңды жаз.':'Выбери понравившийся образ и напиши своё имя.',
+'Атың':'Имя','Лақап атың':'Никнейм','Жасың (міндетті емес)':'Возраст (необязательно)','Жасың':'Возраст','Мысалы, Аружан':'Например, Аружан','Мысалы, Күншуақ':'Например, Солнышко',
+'Сәлем, досым!':'Привет, друг!','Бұл — сенің жеке парақшаң':'Это твоя личная страница','Сәлем, ':'Привет, ',
+'Мен не сезіп тұрмын?':'Что я чувствую?','Қазір көңіл күйіңе сәйкес суретті таңда.':'Выбери картинку, которая подходит твоему настроению.',
+'Қуаныштымын':'Я рад(а)','Мұңайдым':'Мне грустно','Ашулымын':'Я злюсь','Қорқып тұрмын':'Мне страшно','Шаршадым':'Я устал(а)','Жақсымын':'У меня всё хорошо','Жайсыз':'Мне некомфортно','Түсінбедім':'Я не понял(а)',
+'Мен қуаныштымын':'Я рад(а)','Мен мұңайып тұрмын':'Мне грустно','Мен ашулымын':'Я злюсь','Мен қорқып тұрмын':'Мне страшно','Мен шаршадым':'Я устал(а)','Менің көңіл күйім жақсы':'У меня хорошее настроение','Маған жайсыз болып тұр':'Мне некомфортно','Мен түсінбедім':'Я не понял(а)',
+'Маған не керек?':'Что мне нужно?','Қажет нәрсеңді таңда. Бірнеше суретті қатар таңдауға болады.':'Выбери то, что тебе нужно. Можно выбрать несколько картинок.',
+'Су керек':'Мне нужна вода','Тамақ керек':'Мне нужна еда','Демалғым келеді':'Я хочу отдохнуть','Көмек керек':'Мне нужна помощь','Дәретхана':'Туалет','Ойнағым келеді':'Я хочу играть','Анамды қалаймын':'Я хочу к маме','Тыныштық керек':'Мне нужна тишина',
+'Маған су керек':'Мне нужна вода','Маған тамақ керек':'Мне нужна еда','Маған демалу керек':'Мне нужно отдохнуть','Маған көмек керек':'Мне нужна помощь','Дәретханаға барғым келеді':'Я хочу в туалет','Мен ойнағым келеді':'Я хочу играть','Мен анамды көргім келеді':'Я хочу увидеть маму','Маған тыныштық керек':'Мне нужна тишина',
+'Менің хабарламам:':'Моё сообщение:','Әзірге ештеңе таңдалмады.':'Пока ничего не выбрано.','🔊 Дыбыстау':'🔊 Озвучить','Тазалау':'Очистить','Алдымен суретті таңда.':'Сначала выбери картинку.','Бұл браузерде дыбыстау қолжетімсіз.':'В этом браузере озвучивание недоступно.',
+'Бірге ойнайық!':'Давай играть вместе!','Күнделікті жағдайларды байқап көр. Қай сөзді айтқың келетінін таңда.':'Попробуй разные ситуации и выбери фразу, которую хочешь сказать.',
+'Жаңа доспен танысу':'Познакомиться с новым другом','«Сәлем!» деп баста':'Начни со слова «Привет!»','Ойынға шақыру':'Пригласить поиграть','Бірге ойнауды ұсын':'Предложи поиграть вместе','Көмек сұрау':'Попросить о помощи','Қиналғанда айт':'Скажи, если нужна помощь','Алғыс айту':'Поблагодарить','Досыңа рақмет айт':'Скажи другу спасибо',
+'Сәлем! Менің атым ...':'Привет! Меня зовут ...','Бірге ойнаймыз ба?':'Давай поиграем вместе?','Маған көмектесесің бе?':'Ты можешь мне помочь?','Рақмет! Сен жақсы доссың!':'Спасибо! Ты хороший друг!',
+'Кішкентай тапсырма':'Небольшое задание','Бір жағдайды таңда да, сөзді дыбыстап көр. Досыңмен сөйлесудің әр қадамы — үлкен жетістік!':'Выбери ситуацию и попробуй озвучить фразу. Каждый шаг в общении с другом — большое достижение!',
+'EMO • Әр баланың өз ойын жеткізуге мүмкіндігі бар 💜':'EMO • Каждый ребёнок может выразить себя 💜','Демо-жоба. Кәсіби көмек пен ата-ананың қолдауын алмастырмайды.':'Демонстрационный проект. Не заменяет профессиональную помощь и поддержку родителей.',
+'Су':'Вода','Тамақ':'Еда','Демалу':'Отдых','Анамды':'Маму','Қуаныш':'Радость','Көңіл күйі':'Настроение','Қажеттілік':'Потребность','Достық сөзі':'Фраза для общения'
+};
+const attrNames=['placeholder','aria-label','data-word','data-label','data-phrase'];
+function translateValue(value,lang){
+ if(lang==='kk') return value;
+ if(dict[value]) return dict[value];
+ // Translate dynamic labels and greetings while retaining the child's entered name.
+ for(const [kk,ru] of Object.entries(dict)) if(value.startsWith(kk+':')) return ru+value.slice(kk.length);
+ if(value.startsWith('Сәлем, ') && value.endsWith('!')) return 'Привет, '+value.slice(7);
+ if(value.startsWith('Профиль: ')) return 'Профиль: '+value.slice(9).replace(' жас',' лет');
+ if(value==='Бала профилі жүктелуде…') return 'Загрузка профиля ребёнка…';
+ if(value==='Бала профилі әлі толтырылмаған.') return 'Профиль ребёнка ещё не заполнен.';
+ return value;
+}
+function apply(lang){window.emoLang=lang;document.documentElement.lang=lang;document.title=lang==='ru'?'EMO — Язык чувств':'EMO — Сезімдер тілі';
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;
+ while(node=walker.nextNode()){
+  if(!node.parentElement || ['SCRIPT','STYLE'].includes(node.parentElement.tagName)) continue;
+  if(!node.hasAttribute?.('data-i18n-original')){} // text nodes are translated from dictionary in either direction below
+  const raw=node.nodeValue;const trimmed=raw.trim();if(!trimmed)continue;
+  let source=raw;
+  if(lang==='kk'){
+    const reverse=Object.entries(dict).find(([k,v])=>v===trimmed);
+    if(reverse) source=raw.replace(trimmed,reverse[0]);
+    else if(trimmed.startsWith('Привет, ')&&trimmed.endsWith('!')) source=raw.replace(trimmed,'Сәлем, '+trimmed.slice(8));
+    else if(trimmed.startsWith('Профиль: ')&&trimmed.endsWith(' лет')) source=raw.replace(trimmed,trimmed.replace(/ лет$/,' жас'));
+  } else source=raw.replace(trimmed,translateValue(trimmed,lang));
+  node.nodeValue=source;
+ }
+ document.querySelectorAll(attrNames.map(a=>'['+a+']').join(',')).forEach(el=>attrNames.forEach(a=>{
+  if(!el.hasAttribute(a))return;let val=el.getAttribute(a);
+  if(lang==='kk'){const rev=Object.entries(dict).find(([k,v])=>v===val);if(rev)el.setAttribute(a,rev[0]);}
+  else el.setAttribute(a,translateValue(val,lang));
+ }));
+ document.querySelectorAll('.lang-toggle').forEach(b=>b.textContent=lang==='kk'?'ҚАЗ / РУС':'РУС / ҚАЗ');
+}
+let current=localStorage.getItem('emoLang')||'kk';
+// Preserve the original language as the base, allowing the toggle to switch back cleanly.
+function setLanguage(lang){localStorage.setItem('emoLang',lang);apply(lang);}
+document.querySelectorAll('.lang-toggle').forEach(b=>b.addEventListener('click',()=>setLanguage(current=current==='kk'?'ru':'kk')));
+// Keep dynamically rendered profile greetings and parent activity rows in the selected language.
+const observer=new MutationObserver(()=>{if(current==='ru')apply('ru')});observer.observe(document.body,{childList:true,subtree:true});
+apply(current);
+})();
+</script>
+
+</body></html>
